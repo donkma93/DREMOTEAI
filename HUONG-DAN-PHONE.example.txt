@@ -1,0 +1,36 @@
+DRemoteAI — Truy cap tu MOI MANG (4G / WiFi khac)
+=====================================================
+
+DA BAT: Tailscale FUNNEL (public HTTPS)
+  URL: https://<your-machine>.ts.net/
+
+Ban KHONG BAT BUOC can app Tailscale tren dien thoai nua.
+Chi can co Internet (4G, WiFi quan cafe, ...) la mo duoc.
+
+BUOC 1 — PC
+  - Tailscale tren PC: Connected
+  - DRemoteAI Host: Start Host (giu may khong sleep)
+  - Funnel dang bat (app: nut "Bat Funnel (moi mang)")
+
+BUOC 2 — Dien thoai (mang bat ky)
+  Mo trinh duyet:
+    https://<your-machine>.ts.net/j/<JOIN_CODE>
+  (hoac quet QR trong app Host)
+
+  Neu ma join doi, lay QR moi tu app PC.
+
+BAO MAT (QUAN TRONG)
+  Funnel = bat ky ai tren internet co the MO duoc trang login.
+  Ho van CAN ma join / HOST_TOKEN de chat.
+  - Khong share QR / ma join cong khai
+  - Bam "Doi ma QR" neu lo
+  - Stop Host khi khong dung
+
+NEU MUON CHI TAILNET (an toan hon, can app Tailscale phone):
+  tailscale funnel reset
+  tailscale serve --bg 8787
+  Phone login cung account Tailscale voi PC
+
+KIEM TRA PC:
+  & "C:\Program Files\Tailscale\tailscale.exe" funnel status
+  Invoke-WebRequest https://<your-machine>.ts.net/api/health

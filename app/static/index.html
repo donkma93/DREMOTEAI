@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>DRemoteAI</title>
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◈</span>
+        <div>
+          <strong>DRemoteAI</strong>
+          <small id="statusLine">chưa kết nối</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btnFolder" class="ghost" title="Chọn thư mục workspace">📁</button>
+        <button type="button" id="btnNew" class="ghost" title="Hội thoại mới">New</button>
+        <button type="button" id="btnSettings" class="ghost" title="Cài đặt">⚙</button>
+      </div>
+    </header>
+
+    <section id="loginPanel" class="panel login">
+      <h1>Kết nối host</h1>
+      <p>Nhập token host (HOST_TOKEN trong file <code>.env</code> trên máy PC).</p>
+      <label>
+        Host token
+        <input id="tokenInput" type="password" autocomplete="current-password" placeholder="token…" />
+      </label>
+      <button type="button" id="btnLogin" class="primary">Vào chat</button>
+      <p class="hint" id="loginError"></p>
+    </section>
+
+    <main id="chatPanel" class="chat hidden">
+      <button type="button" id="cwdBar" class="cwd-bar" title="Chạm để đổi thư mục">
+        <span class="cwd-icon">📂</span>
+        <span id="cwdLabel" class="cwd-label">Workspace: (mặc định host)</span>
+      </button>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="activity" class="activity hidden"></div>
+      <form id="composer" class="composer">
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Ra lệnh cho Grok agent trên PC…"
+          enterkeyhint="send"
+        ></textarea>
+        <button type="submit" id="btnSend" class="primary" disabled>Gửi</button>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="folderDialog" class="folder-dialog">
+    <div class="folder-sheet">
+      <header class="folder-head">
+        <button type="button" id="btnFolderUp" class="ghost" title="Lên thư mục cha">↑</button>
+        <div class="folder-title">
+          <strong>Chọn workspace</strong>
+          <small id="folderPath">Ổ đĩa &amp; thư mục trên PC</small>
+        </div>
+        <button type="button" id="btnFolderClose" class="ghost" title="Đóng">✕</button>
+      </header>
+      <div class="folder-path-row">
+        <input id="folderPathInput" type="text" placeholder="C:\Users\… hoặc dán đường dẫn" />
+        <button type="button" id="btnFolderGo" class="ghost">Go</button>
+      </div>
+      <div id="folderError" class="hint error hidden"></div>
+      <div id="folderList" class="folder-list" role="list"></div>
+      <footer class="folder-foot">
+        <button type="button" id="btnFolderRoots" class="ghost">Ổ đĩa</button>
+        <button type="button" id="btnFolderUse" class="primary" disabled>Dùng thư mục này</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings">
+      <h2>Cài đặt</h2>
+      <label>
+        Client ID (để tách hội thoại)
+        <input id="clientIdInput" type="text" />
+      </label>
+      <label>
+        Workspace (đường dẫn trên PC)
+        <input id="cwdInput" type="text" placeholder="mặc định theo host" />
+      </label>
+      <p class="hint">Hoặc dùng nút 📁 / thanh thư mục để duyệt ổ C:, D:, …</p>
+      <div class="row">
+        <button type="button" id="btnBrowseFromSettings" class="ghost">Duyệt folder…</button>
+        <button type="submit" class="primary" value="ok">Lưu</button>
+        <button type="button" id="btnLogout" class="danger" value="logout">Đăng xuất</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
